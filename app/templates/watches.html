@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Manrope:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero hero--compact">
+        <div class="hero__content">
+          <p class="hero__eyebrow">DATABASE VIEW</p>
+          <h1>Watch Inventory</h1>
+          <p class="hero__sub">
+            Browse the watches currently stored in the database.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/">Back to Extraction</a>
+            <button class="btn btn--ghost" id="refresh-inventory">Refresh Inventory</button>
+          </div>
+        </div>
+        <div class="hero__panel">
+          <div class="panel__label">Status</div>
+          <div class="panel__status" id="status">Loading</div>
+          <div class="panel__meta">
+            <span>Storage: SQLite</span>
+            <span>Read-only display</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card__header">
+          <div class="card__title-row">
+            <h2>Stored Watches</h2>
+            <span class="card__badge" id="watch-count">0 records</span>
+          </div>
+          <p>These are the records currently in the database.</p>
+        </div>
+        <div class="table" id="results">
+          <div class="table__empty">Loading data...</div>
+        </div>
+      </section>
+    </div>
+    <script src="{{ url_for('static', filename='watches.js') }}"></script>
+  </body>
+</html>

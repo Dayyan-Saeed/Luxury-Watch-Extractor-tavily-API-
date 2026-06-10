@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Luxury Watch Extractor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Manrope:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__content">
+          <p class="hero__eyebrow">HORIZON SCOUT</p>
+          <h1>Luxury Watch Intelligence</h1>
+          <p class="hero__sub">
+            Search the web, extract brand, model, and reference number, then store them with automatic upserts.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" id="run-extract">Run Extraction</button>
+            <button class="btn btn--ghost" id="refresh-list">Refresh List</button>
+            <a class="btn btn--secondary" href="/inventory">Open Inventory</a>
+          </div>
+        </div>
+        <div class="hero__panel">
+          <div class="panel__label">Status</div>
+          <div class="panel__status" id="status">Idle</div>
+          <div class="panel__meta">
+            <span>Source: Tavily + Gemini</span>
+            <span>Storage: SQLite</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card__header">
+          <h2>Extraction Query</h2>
+          <p>Adjust the query and result count before running.</p>
+        </div>
+        <form class="card__form" id="extract-form">
+          <label class="field">
+            <span>Search query</span>
+            <input type="text" id="query" value="new luxury watch releases 2026 specifications reference number" />
+          </label>
+          <label class="field">
+            <span>Max results</span>
+            <input type="number" id="max-results" value="3" min="1" max="10" />
+          </label>
+          <button class="btn btn--primary" type="submit">Extract & Upsert</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card__header">
+          <div class="card__title-row">
+            <h2>Celery Schedule</h2>
+            <span class="card__badge" id="schedule-expression">Loading...</span>
+          </div>
+        </div>
+        <form class="schedule-form" id="schedule-form">
+          <label class="field">
+            <span>Minute</span>
+            <input type="text" id="schedule-minute" value="0" />
+          </label>
+          <label class="field">
+            <span>Hour</span>
+            <input type="text" id="schedule-hour" value="0" />
+          </label>
+          <label class="field">
+            <span>Day of month</span>
+            <input type="text" id="schedule-day-of-month" value="1" />
+          </label>
+          <label class="field">
+            <span>Month of year</span>
+            <input type="text" id="schedule-month-of-year" value="*" />
+          </label>
+          <label class="field">
+            <span>Day of week</span>
+            <input type="text" id="schedule-day-of-week" value="*" />
+          </label>
+          <button class="btn btn--primary schedule-form__button" type="submit">Save Schedule</button>
+        </form>
+        <p class="schedule-note" id="schedule-status">Loading schedule...</p>
+
+        <div class="schedule-results">
+          <div class="card__header schedule-results__header">
+            <div class="card__title-row">
+              <h2>Latest Scheduled Run</h2>
+              <span class="card__badge" id="scheduled-run-meta">No runs yet</span>
+            </div>
+            <p>Records captured by the most recent scheduled Celery run.</p>
+          </div>
+          <div class="schedule-run__summary">
+            <div>
+              <span class="schedule-run__label">Query</span>
+              <strong id="scheduled-run-query">-</strong>
+            </div>
+            <div>
+              <span class="schedule-run__label">Upserted</span>
+              <strong id="scheduled-run-upserted">0</strong>
+            </div>
+            <div>
+              <span class="schedule-run__label">Created</span>
+              <strong id="scheduled-run-created">-</strong>
+            </div>
+          </div>
+          <div class="table" id="scheduled-results">
+            <div class="table__empty">Loading scheduled run...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header">
+          <div class="card__title-row">
+            <h2>Latest Watches</h2>
+            <span class="card__badge" id="watch-count">0 records</span>
+          </div>
+          <p>Most recent entries in the database.</p>
+        </div>
+        <div class="table" id="results">
+          <div class="table__empty">No data loaded yet.</div>
+        </div>
+      </section>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

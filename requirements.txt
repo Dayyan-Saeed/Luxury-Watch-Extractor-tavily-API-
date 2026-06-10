@@ -1,0 +1,9 @@
+flask==3.0.3
+python-dotenv==1.0.1
+sqlalchemy==2.0.31
+psycopg[binary]==3.3.4
+tavily-python==0.3.3
+requests==2.32.3
+celery==5.4.0
+redis==5.0.8
+pywin32==310

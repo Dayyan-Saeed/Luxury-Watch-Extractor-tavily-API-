@@ -1,0 +1,320 @@
+:root {
+  --ink: #121212;
+  --ink-soft: #2f2f2f;
+  --muted: #6a6a6a;
+  --cream: #f6f2ea;
+  --sand: #e7ddcf;
+  --gold: #c99f4a;
+  --burnt: #7d4e1d;
+  --sky: #d7e3f4;
+  --shadow: rgba(18, 18, 18, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #fff, var(--cream) 45%, #f1ebe0 70%, #e9dfd1 100%);
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.hero__content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.4rem, 3vw, 3.4rem);
+  margin: 8px 0 12px;
+}
+
+.hero__eyebrow {
+  letter-spacing: 0.5em;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--burnt);
+  margin: 0;
+}
+
+.hero__sub {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.hero__actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__panel {
+  background: linear-gradient(135deg, #101010, #2a1a0b);
+  color: #f7f2ea;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel__label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(247, 242, 234, 0.6);
+}
+
+.panel__status {
+  font-size: 2rem;
+  font-family: "Playfair Display", serif;
+}
+
+.panel__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: rgba(247, 242, 234, 0.7);
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 30px var(--shadow);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.card__header h2 {
+  font-family: "Playfair Display", serif;
+  margin: 0 0 6px;
+}
+
+.card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card__badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(201, 159, 74, 0.14);
+  color: var(--burnt);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.card__header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card__form {
+  display: grid;
+  grid-template-columns: 1fr 140px auto;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.schedule-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+  align-items: end;
+}
+
+.schedule-form__button {
+  grid-column: span 5;
+  justify-self: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.field input {
+  border: 1px solid #d4c9ba;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+
+.schedule-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.schedule-results {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.schedule-results__header {
+  margin-bottom: 8px;
+}
+
+.schedule-run__summary {
+  display: grid;
+  grid-template-columns: 2fr 0.6fr 1fr;
+  gap: 16px;
+  margin: 12px 0 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(201, 159, 74, 0.08), rgba(246, 242, 234, 0.92));
+}
+
+.schedule-run__summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.schedule-run__label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--gold);
+  color: #1f1406;
+  box-shadow: 0 10px 20px rgba(201, 159, 74, 0.35);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff6e8;
+}
+
+.btn--secondary {
+  background: transparent;
+  border: 1px solid rgba(18, 18, 18, 0.14);
+  color: var(--ink);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.14);
+}
+
+.table {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.table__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--cream);
+  border-radius: 12px;
+  align-items: center;
+  animation: fadeUp 0.35s ease both;
+}
+
+.table__row strong {
+  font-size: 0.95rem;
+}
+
+.table__row span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.table__empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 24px 0;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .card__form {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-form {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-form__button {
+    grid-column: auto;
+  }
+
+  .schedule-run__summary {
+    grid-template-columns: 1fr;
+  }
+
+  .table__row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn--ghost {
+    border-color: rgba(0, 0, 0, 0.08);
+    color: var(--ink);
+  }
+
+  .btn--secondary {
+    border-color: rgba(0, 0, 0, 0.08);
+    color: var(--ink);
+  }
+}
